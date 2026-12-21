@@ -38,6 +38,16 @@ CREATE POLICY "photos_delete_authenticated"
   USING (true);
 
 
+-- Batasi UPDATE (mis. edit caption) hanya untuk pengguna terautentikasi (`authenticated`)
+DROP POLICY IF EXISTS "photos_update_authenticated" ON public.photos;
+CREATE POLICY "photos_update_authenticated"
+  ON public.photos
+  FOR UPDATE
+  TO authenticated
+  USING (true)
+  WITH CHECK (true);
+
+
 -- 3. Policies untuk Storage (`storage.objects` pada bucket `galeri`)
 --Catatan: RLS pada `storage.objects` sudah aktif secara bawaan di Supabase.
 
