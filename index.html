@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -42,9 +42,26 @@
 
       /* NAVBAR */
       .navbar {
+        background: rgba(28, 20, 14, 0.24) !important;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        padding: 15px 0;
+        transition:
+          background-color 0.35s ease,
+          border-color 0.35s ease,
+          padding 0.35s ease,
+          box-shadow 0.35s ease,
+          backdrop-filter 0.35s ease;
+      }
+      .navbar.scrolled,
+      .navbar.menu-open {
         background: var(--darker-bg) !important;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
         border-bottom: 2px solid var(--primary);
-        padding: 12px 0;
+        padding: 11px 0;
+        box-shadow: 0 8px 24px rgba(20, 14, 9, 0.38);
       }
       .navbar-brand {
         font-family: "Lora", serif;
@@ -56,7 +73,7 @@
         color: var(--primary);
       }
       .nav-link {
-        color: rgba(255, 255, 255, 0.82) !important;
+        color: rgba(255, 255, 255, 0.86) !important;
         font-size: 0.82rem;
         font-weight: 600;
         letter-spacing: 2px;
@@ -94,12 +111,14 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
-        filter: brightness(42%) saturate(0.75);
+        filter: brightness(46%) saturate(0.78);
       }
       .banner-overlay {
         position: absolute;
         inset: 0;
-        background: linear-gradient(to bottom, rgba(42, 32, 24, 0.2) 0%, rgba(42, 32, 24, 0.65) 100%);
+        background:
+          radial-gradient(ellipse 62% 48% at 50% 50%, rgba(22, 15, 10, 0.62) 0%, rgba(22, 15, 10, 0.22) 65%, rgba(22, 15, 10, 0.5) 100%),
+          linear-gradient(to bottom, rgba(28, 20, 14, 0.42) 0%, rgba(28, 20, 14, 0.2) 45%, rgba(28, 20, 14, 0.74) 100%);
       }
       .banner-text {
         position: absolute;
@@ -107,7 +126,17 @@
         left: 50%;
         transform: translate(-50%, -50%);
         text-align: center;
-        width: 90%;
+        width: min(90%, 760px);
+        padding: 28px 24px;
+        z-index: 1;
+      }
+      .banner-text::before {
+        content: "";
+        position: absolute;
+        inset: -24px -32px;
+        background: radial-gradient(ellipse at center, rgba(24, 16, 10, 0.54) 0%, rgba(24, 16, 10, 0.22) 52%, transparent 76%);
+        z-index: -1;
+        pointer-events: none;
       }
       .banner-text h1 {
         font-family: "Lora", serif;
@@ -115,17 +144,18 @@
         font-weight: 700;
         color: #fff;
         line-height: 1;
-        text-shadow: 2px 4px 20px rgba(0, 0, 0, 0.5);
+        text-shadow: 0 4px 24px rgba(0, 0, 0, 0.65);
       }
       .banner-text h1 span {
         color: var(--primary-light);
       }
       .banner-text p {
-        color: rgba(255, 255, 255, 0.82);
+        color: rgba(255, 255, 255, 0.9);
         font-size: clamp(1rem, 2.5vw, 1.3rem);
         margin-top: 16px;
         letter-spacing: 1px;
         font-weight: 300;
+        text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
       }
       .banner-btn {
         display: inline-block;
@@ -184,13 +214,25 @@
         background: var(--bg2);
         padding: 90px 0;
       }
+      @media (min-width: 768px) {
+        .profil-media {
+          position: sticky;
+          top: 92px;
+        }
+      }
       .profil-img {
         width: 100%;
-        height: 420px;
+        height: 430px;
         object-fit: cover;
         border-radius: 20px;
         box-shadow: 8px 8px 0 var(--primary);
         transition: transform 0.4s;
+        display: block;
+      }
+      @media (max-width: 767.98px) {
+        .profil-img {
+          height: 310px;
+        }
       }
       .profil-img:hover {
         transform: translate(-4px, -4px);
@@ -492,16 +534,236 @@
         background: var(--bg);
       }
 
+      .upload-card {
+        background: var(--bg2);
+        border: 1px solid rgba(200, 135, 74, 0.28);
+        border-radius: 18px;
+        padding: 16px 20px 18px;
+        box-shadow: var(--shadow);
+        margin-bottom: 28px;
+      }
+      .upload-auth-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px 18px;
+        padding-bottom: 14px;
+        margin-bottom: 14px;
+        border-bottom: 1px solid rgba(200, 135, 74, 0.16);
+      }
+      .auth-status-group {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        flex: 1;
+        min-width: 230px;
+      }
+      .auth-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        width: fit-content;
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+        padding: 4px 12px;
+        border-radius: 50px;
+      }
+      .auth-badge.locked {
+        background: rgba(59, 47, 34, 0.07);
+        color: var(--text);
+        border: 1px solid rgba(59, 47, 34, 0.16);
+      }
+      .auth-badge.locked i {
+        color: var(--primary);
+      }
+      .auth-badge.unlocked {
+        background: rgba(122, 170, 138, 0.16);
+        color: #356345;
+        border: 1px solid rgba(122, 170, 138, 0.4);
+      }
+      .auth-badge.unlocked i {
+        color: #356345;
+      }
+      .auth-helper {
+        font-size: 0.81rem;
+        color: var(--text-mid);
+        line-height: 1.45;
+        margin: 0;
+      }
+      .auth-controls-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 6px;
+      }
+      .auth-form {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .auth-input {
+        background: var(--bg);
+        border: 1.5px solid rgba(200, 135, 74, 0.36);
+        border-radius: 50px;
+        padding: 7px 14px;
+        font-size: 0.84rem;
+        font-family: "Nunito", sans-serif;
+        color: var(--text);
+        width: 185px;
+        outline: none;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+      .auth-input::placeholder {
+        color: var(--text-soft);
+      }
+      .auth-input:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(200, 135, 74, 0.16);
+      }
+      .auth-submit-btn {
+        background: var(--dark-bg);
+        color: #fff;
+        border: 1.5px solid var(--dark-bg);
+        border-radius: 50px;
+        padding: 7px 16px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        font-family: "Nunito", sans-serif;
+        letter-spacing: 0.3px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        white-space: nowrap;
+        cursor: pointer;
+        transition:
+          background 0.25s,
+          border-color 0.25s,
+          transform 0.15s;
+      }
+      .auth-submit-btn:hover:not(:disabled) {
+        background: var(--primary);
+        border-color: var(--primary);
+      }
+      .auth-submit-btn:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+      }
+      .auth-lock-btn {
+        background: transparent;
+        color: var(--text);
+        border: 1.5px solid rgba(59, 47, 34, 0.25);
+        border-radius: 50px;
+        padding: 7px 16px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        font-family: "Nunito", sans-serif;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        white-space: nowrap;
+        cursor: pointer;
+        transition:
+          background 0.25s,
+          color 0.25s,
+          border-color 0.25s;
+      }
+      .auth-lock-btn:hover:not(:disabled) {
+        background: var(--dark-bg);
+        color: #fff;
+        border-color: var(--dark-bg);
+      }
+      .auth-error {
+        display: none;
+        align-items: center;
+        gap: 5px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: #b5483d;
+        margin: 0;
+      }
+      .auth-error.visible {
+        display: inline-flex;
+      }
+
+      .upload-zone-wrap {
+        position: relative;
+        border-radius: 14px;
+        overflow: hidden;
+      }
       .upload-zone {
-        border: 2.5px dashed var(--primary);
-        border-radius: 16px;
-        padding: 36px 20px;
+        border: 2px dashed rgba(200, 135, 74, 0.55);
+        border-radius: 14px;
+        padding: 18px 16px;
         text-align: center;
         background: var(--card-bg);
         transition:
           background 0.3s,
-          border-color 0.3s;
+          border-color 0.3s,
+          filter 0.3s,
+          opacity 0.3s;
       }
+      .upload-card.is-locked .upload-zone {
+        filter: blur(5px);
+        opacity: 0.48;
+        pointer-events: none;
+        user-select: none;
+      }
+      .upload-lock-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px;
+        background: rgba(253, 246, 238, 0.32);
+        transition:
+          opacity 0.25s ease,
+          visibility 0.25s ease;
+      }
+      .upload-card:not(.is-locked) .upload-lock-overlay {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .lock-overlay-card {
+        background: rgba(255, 249, 242, 0.94);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        border: 1px solid rgba(200, 135, 74, 0.35);
+        border-radius: 14px;
+        padding: 12px 20px;
+        box-shadow: 0 8px 24px rgba(59, 47, 34, 0.1);
+        text-align: center;
+        max-width: 340px;
+      }
+      .lock-overlay-title {
+        font-family: "Lora", serif;
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        margin-bottom: 3px;
+      }
+      .lock-overlay-title i {
+        color: var(--primary);
+      }
+      .lock-overlay-desc {
+        font-size: 0.78rem;
+        color: var(--text-mid);
+        margin: 0;
+        line-height: 1.4;
+      }
+
       .upload-zone.dragover {
         background: #ffeedd;
         border-color: var(--gold);
@@ -516,13 +778,15 @@
         color: var(--gold);
       }
       .upload-icon {
-        font-size: 2.5rem;
+        font-size: 1.85rem;
         color: var(--primary);
-        margin-bottom: 8px;
+        margin-bottom: 4px;
+        line-height: 1.1;
       }
       .upload-text {
         color: var(--text-mid);
-        font-size: 0.95rem;
+        font-size: 0.88rem;
+        line-height: 1.45;
       }
       .upload-text strong {
         color: var(--primary);
@@ -531,26 +795,28 @@
         display: flex;
         flex-wrap: wrap;
         gap: 10px;
-        margin-top: 14px;
         justify-content: center;
       }
+      .upload-preview:not(:empty) {
+        margin-top: 12px;
+      }
       .upload-preview img {
-        width: 72px;
-        height: 72px;
+        width: 64px;
+        height: 64px;
         object-fit: cover;
         border-radius: 10px;
         border: 2px solid var(--primary);
       }
       .upload-btn {
-        margin-top: 14px;
+        margin-top: 12px;
         background: var(--primary);
         color: #fff;
         border: none;
         border-radius: 50px;
-        padding: 10px 28px;
+        padding: 8px 22px;
         font-weight: 700;
-        font-size: 0.88rem;
-        letter-spacing: 1px;
+        font-size: 0.84rem;
+        letter-spacing: 0.6px;
         cursor: pointer;
         transition:
           background 0.3s,
@@ -568,6 +834,31 @@
         opacity: 0.5;
         cursor: not-allowed;
         transform: none;
+      }
+
+      .galeri-section.is-locked .gallery-action-btn.del {
+        display: none !important;
+      }
+
+      @media (max-width: 767.98px) {
+        .upload-card {
+          padding: 14px 15px 16px;
+        }
+        .auth-controls-wrap {
+          width: 100%;
+          align-items: stretch;
+        }
+        .auth-form {
+          width: 100%;
+        }
+        .auth-input {
+          flex: 1;
+          width: auto;
+          min-width: 0;
+        }
+        .auth-lock-btn {
+          width: 100%;
+        }
       }
 
       .gallery-grid {
@@ -596,19 +887,21 @@
         border-radius: 14px;
         aspect-ratio: 1/1;
         background: #ecdcc8;
+        cursor: zoom-in;
+        box-shadow: 0 4px 16px rgba(59, 47, 34, 0.08);
       }
       .gallery-item img {
         width: 100%;
         height: 100%;
         object-fit: cover;
         transition:
-          transform 0.4s,
-          filter 0.4s;
+          transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+          filter 0.35s ease;
         display: block;
       }
       .gallery-item:hover img {
-        transform: scale(1.07);
-        filter: brightness(68%);
+        transform: scale(1.06);
+        filter: brightness(76%);
       }
       .gallery-item-overlay {
         position: absolute;
@@ -616,35 +909,43 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        background: linear-gradient(to top, rgba(30, 20, 12, 0.42) 0%, rgba(30, 20, 12, 0.1) 60%, transparent 100%);
         opacity: 0;
-        transition: opacity 0.3s;
-        gap: 12px;
+        transition: opacity 0.3s ease;
+        gap: 10px;
       }
-      .gallery-item:hover .gallery-item-overlay {
+      .gallery-item:hover .gallery-item-overlay,
+      .gallery-item:focus-within .gallery-item-overlay {
         opacity: 1;
       }
       .gallery-action-btn {
-        background: rgba(255, 255, 255, 0.92);
+        background: rgba(255, 249, 242, 0.94);
         border: none;
         border-radius: 50%;
-        width: 42px;
-        height: 42px;
+        width: 40px;
+        height: 40px;
         display: flex;
         align-items: center;
         justify-content: center;
         cursor: pointer;
-        font-size: 1rem;
+        font-size: 0.95rem;
         color: var(--text);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
         transition:
           background 0.2s,
-          transform 0.2s;
+          transform 0.2s,
+          color 0.2s;
       }
       .gallery-action-btn:hover {
         background: #fff;
         transform: scale(1.1);
+        color: var(--primary);
       }
       .gallery-action-btn.del {
         color: var(--rose);
+      }
+      .gallery-action-btn.del:hover {
+        color: #b5483d;
       }
 
       .gallery-empty {
@@ -692,61 +993,118 @@
 
       /* LIGHTBOX */
       .lightbox {
-        display: none;
         position: fixed;
         inset: 0;
         z-index: 9999;
-        background: rgba(30, 20, 12, 0.93);
+        background: rgba(24, 17, 11, 0.94);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        display: flex;
         align-items: center;
         justify-content: center;
+        padding: 20px;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition:
+          opacity 0.25s ease,
+          visibility 0.25s ease;
       }
       .lightbox.active {
-        display: flex;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
       }
       .lightbox img {
-        max-width: 90vw;
-        max-height: 88vh;
-        border-radius: 12px;
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+        max-width: min(90vw, 1120px);
+        max-height: 85vh;
+        border-radius: 14px;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
         object-fit: contain;
+        transform: scale(0.97);
+        transition: transform 0.25s ease;
+      }
+      .lightbox.active img {
+        transform: scale(1);
+      }
+      .lb-counter {
+        position: absolute;
+        top: 22px;
+        left: 24px;
+        background: rgba(255, 249, 242, 0.1);
+        border: 1px solid rgba(255, 249, 242, 0.16);
+        color: rgba(255, 249, 242, 0.85);
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+        padding: 5px 13px;
+        border-radius: 50px;
       }
       .lb-close {
         position: absolute;
-        top: 20px;
-        right: 24px;
+        top: 18px;
+        right: 22px;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         color: #fff;
-        font-size: 2rem;
+        font-size: 1.25rem;
         cursor: pointer;
-        background: none;
-        border: none;
-        opacity: 0.7;
-        transition: opacity 0.2s;
+        background: rgba(255, 249, 242, 0.1);
+        border: 1px solid rgba(255, 249, 242, 0.18);
+        transition:
+          background 0.2s,
+          transform 0.2s;
         line-height: 1;
       }
       .lb-close:hover {
-        opacity: 1;
+        background: rgba(200, 135, 74, 0.45);
+        transform: scale(1.06);
       }
       .lb-nav {
         position: absolute;
         top: 50%;
         transform: translateY(-50%);
-        background: rgba(255, 255, 255, 0.12);
+        background: rgba(255, 249, 242, 0.1);
+        border: 1px solid rgba(255, 249, 242, 0.18);
         color: #fff;
-        border: none;
-        font-size: 1.8rem;
-        padding: 8px 16px;
-        border-radius: 8px;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.35rem;
         cursor: pointer;
-        transition: background 0.2s;
+        transition:
+          background 0.2s,
+          transform 0.2s;
       }
       .lb-nav:hover {
-        background: rgba(255, 255, 255, 0.25);
+        background: rgba(200, 135, 74, 0.45);
+        transform: translateY(-50%) scale(1.06);
       }
       .lb-prev {
-        left: 16px;
+        left: 18px;
       }
       .lb-next {
-        right: 16px;
+        right: 18px;
+      }
+      @media (max-width: 575.98px) {
+        .lb-nav {
+          width: 38px;
+          height: 38px;
+          font-size: 1.1rem;
+        }
+        .lb-prev {
+          left: 10px;
+        }
+        .lb-next {
+          right: 10px;
+        }
       }
 
       /* TOAST */
@@ -821,42 +1179,53 @@
         color: var(--gold);
       }
       .kontak-section .text-muted {
-        color: rgba(255, 255, 255, 0.45) !important;
+        color: rgba(255, 255, 255, 0.5) !important;
       }
 
       .ig-card {
-        background: linear-gradient(160deg, #2e2015, #3d2a19);
-        border: 1px solid rgba(212, 168, 67, 0.18);
+        background: linear-gradient(145deg, #241b13, #31251a);
+        border: 1px solid rgba(212, 168, 67, 0.22);
         border-radius: 18px;
-        overflow: hidden;
+        padding: 18px 20px;
+        box-shadow: 0 10px 28px rgba(18, 12, 8, 0.28);
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        height: 100%;
         transition:
-          transform 0.35s,
-          box-shadow 0.35s;
+          transform 0.3s ease,
+          border-color 0.3s ease,
+          box-shadow 0.3s ease;
       }
       .ig-card:hover {
-        transform: translateY(-6px);
-        box-shadow: 0 20px 50px rgba(200, 135, 74, 0.22);
+        transform: translateY(-4px);
+        border-color: rgba(212, 168, 67, 0.45);
+        box-shadow: 0 16px 36px rgba(16, 11, 7, 0.42);
       }
       .ig-card-header {
-        background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
-        padding: 18px 20px;
         display: flex;
         align-items: center;
-        gap: 12px;
+        gap: 13px;
+        min-width: 0;
+      }
+      .ig-meta {
+        min-width: 0;
+        flex: 1;
       }
       .ig-avatar {
-        width: 46px;
-        height: 46px;
+        width: 50px;
+        height: 50px;
         border-radius: 50%;
-        border: 2px solid rgba(255, 255, 255, 0.75);
+        border: 2px solid rgba(212, 168, 67, 0.42);
         overflow: hidden;
         flex-shrink: 0;
-        background: rgba(255, 255, 255, 0.15);
+        background: #1e1610;
         display: flex;
         align-items: center;
         justify-content: center;
         color: #fff;
-        font-size: 1.3rem;
+        font-size: 1.2rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
       }
       .ig-avatar img {
         width: 100%;
@@ -864,39 +1233,60 @@
         object-fit: cover;
       }
       .ig-name {
+        font-family: "Lora", serif;
         font-weight: 700;
-        color: #fff;
-        font-size: 0.95rem;
-        line-height: 1.2;
+        color: #fff9f2;
+        font-size: 1rem;
+        line-height: 1.25;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
       .ig-handle {
-        color: rgba(255, 255, 255, 0.75);
-        font-size: 0.78rem;
+        color: rgba(255, 249, 242, 0.52);
+        font-size: 0.79rem;
+        margin-top: 2px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
       .ig-card-body {
-        padding: 16px 20px 20px;
+        margin-top: auto;
       }
       .ig-btn {
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 8px;
+        gap: 7px;
         width: 100%;
-        padding: 11px;
-        background: linear-gradient(135deg, #f09433, #dc2743, #bc1888);
-        color: #fff;
+        padding: 9px 14px;
+        background: rgba(200, 135, 74, 0.1);
+        border: 1px solid rgba(232, 169, 106, 0.4);
+        color: #f6e9d8;
         font-weight: 700;
-        font-size: 0.85rem;
-        border-radius: 10px;
+        font-size: 0.82rem;
+        letter-spacing: 0.4px;
+        border-radius: 11px;
         text-decoration: none;
         transition:
-          opacity 0.3s,
-          transform 0.2s;
+          background 0.25s ease,
+          border-color 0.25s ease,
+          color 0.25s ease,
+          transform 0.2s ease;
         font-family: "Nunito", sans-serif;
       }
+      .ig-btn i {
+        color: var(--primary-light);
+        font-size: 0.88rem;
+        transition: color 0.25s ease;
+      }
       .ig-btn:hover {
-        opacity: 0.85;
-        transform: scale(1.02);
+        background: var(--primary);
+        border-color: var(--primary);
+        color: #fff;
+        transform: translateY(-1px);
+      }
+      .ig-btn:hover i {
         color: #fff;
       }
 
@@ -957,8 +1347,8 @@
           <p style="color: var(--text-soft); margin-top: 8px">Dari sekadar maba sampai jadi saudara.</p>
           <div class="sec-divider"></div>
         </div>
-        <div class="row align-items-center g-5">
-          <div class="col-md-6">
+        <div class="row align-items-start g-4 g-lg-5">
+          <div class="col-md-6 profil-media">
             <img src="img/banner1.jpeg" class="profil-img" alt="foto bareng" />
           </div>
           <div class="col-md-6 profil-text">
@@ -966,7 +1356,7 @@
             <h3>Darimana Semua Dimulai?</h3>
             <p>
               Dari sekadar maba yang belum saling kenal, sampai akhirnya jadi rekan berbagi cerita paling jujur. Pertemanan kami tumbuh secara organik di sela-sela jadwal kuliah yang padat, membuktikan bahwa kenyamanan itu tidak perlu
-              tempat mewah bangku sekolah dan orang-orang yang tepat.
+              tempat mewah, cukup bangku kuliah dan orang-orang yang tepat.
             </p>
             <p>Di sini, Sangkottt adalah identitas. Tempat di mana kami bisa menjadi diri sendiri tanpa penghakiman. Karena pada akhirnya, yang akan selalu diingat bukan hanya tugas kuliahnya, tapi dengan siapa kita tertawa.</p>
 
@@ -1045,9 +1435,9 @@
     </div>
 
     <!-- GALERI -->
-    <section class="galeri-section" id="galeri">
+    <section class="galeri-section is-locked" id="galeri">
       <div class="container">
-        <div class="text-center mb-5">
+        <div class="text-center mb-4">
           <p class="sec-label">Momen Kita</p>
           <h2 class="sec-title">Galeri</h2>
           <div class="sec-divider"></div>
@@ -1064,15 +1454,65 @@
         <!-- Input file tersembunyi, dipanggil oleh JS -->
         <input type="file" id="fileInput" accept="image/*" multiple style="display: none" />
 
-        <div class="upload-zone mb-4" id="uploadZone">
-          <!-- Area klik & drag — TERPISAH dari tombol upload -->
-          <div id="dropArea">
-            <div class="upload-icon"><i class="bi bi-cloud-arrow-up"></i></div>
-            <div class="upload-text"><strong>Klik di sini atau seret foto ke kotak ini</strong><br /><span style="font-size: 0.82rem">JPG, PNG, WEBP — maks 10MB per foto</span></div>
+        <div class="upload-card is-locked" id="uploadCard">
+          <div class="upload-auth-bar">
+            <div class="auth-status-group">
+              <span class="auth-badge locked" id="authBadge">
+                <i class="bi bi-lock-fill"></i> Mode Pengunjung (Terkunci)
+              </span>
+              <p class="auth-helper" id="authHelper">
+                Pengunjung bebas melihat &amp; mengunduh foto. Masukkan sandi untuk mengunggah atau menghapus foto.
+              </p>
+            </div>
+            <div class="auth-controls-wrap">
+              <form class="auth-form" id="authForm" novalidate>
+                <input
+                  type="password"
+                  class="auth-input"
+                  id="adminPassword"
+                  placeholder="Masukkan sandi..."
+                  autocomplete="current-password"
+                  aria-label="Sandi pengelola galeri"
+                />
+                <button type="submit" class="auth-submit-btn" id="unlockBtn">
+                  <i class="bi bi-key-fill"></i> Buka Akses
+                </button>
+              </form>
+              <button type="button" class="auth-lock-btn" id="lockBtn">
+                <i class="bi bi-lock-fill"></i> Kunci Kembali
+              </button>
+              <p class="auth-error" id="authError" role="alert"></p>
+            </div>
           </div>
-          <div class="upload-preview" id="uploadPreview"></div>
-          <!-- Tombol ini hanya upload, tidak membuka file picker -->
-          <button class="upload-btn" id="uploadBtn" disabled><i class="bi bi-upload"></i> Upload ke Galeri</button>
+
+          <div class="upload-zone-wrap">
+            <div class="upload-zone" id="uploadZone" inert>
+              <!-- Area klik & drag — TERPISAH dari tombol upload -->
+              <div id="dropArea">
+                <div class="upload-icon"><i class="bi bi-cloud-arrow-up"></i></div>
+                <div class="upload-text">
+                  <strong>Klik di sini atau seret foto ke kotak ini</strong><br />
+                  <span style="font-size: 0.79rem">JPG, PNG, WEBP — maks. 10MB per foto</span>
+                </div>
+              </div>
+              <div class="upload-preview" id="uploadPreview"></div>
+              <!-- Tombol ini hanya upload, tidak membuka file picker -->
+              <button class="upload-btn" id="uploadBtn" type="button" disabled>
+                <i class="bi bi-upload"></i> Upload ke Galeri
+              </button>
+            </div>
+
+            <div class="upload-lock-overlay" id="uploadLockOverlay">
+              <div class="lock-overlay-card">
+                <div class="lock-overlay-title">
+                  <i class="bi bi-shield-lock-fill"></i> Upload Foto Terkunci
+                </div>
+                <p class="lock-overlay-desc">
+                  Masukkan sandi di atas untuk mengunggah momen baru atau mengelola galeri.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="gallery-grid" id="galleryGrid">
@@ -1098,15 +1538,14 @@
           <div class="col-12 col-sm-6 col-md-4 col-lg-3">
             <div class="ig-card">
               <div class="ig-card-header">
-                <div class="ig-avatar"><img src="img/kiki.jpeg" alt="kiki" /></div>
-                <div>
+                <div class="ig-avatar"><img src="img/kiki.jpeg" alt="Kiki" /></div>
+                <div class="ig-meta">
                   <div class="ig-name">Kiki</div>
                   <div class="ig-handle">@triannisarizki</div>
                 </div>
-                <i class="bi bi-instagram ms-auto fs-4" style="color: white; opacity: 0.85"></i>
               </div>
               <div class="ig-card-body">
-                <a href="https://www.instagram.com/triannisarizki/" target="_blank" class="ig-btn"><i class="bi bi-instagram"></i> Follow</a>
+                <a href="https://www.instagram.com/triannisarizki/" target="_blank" rel="noopener noreferrer" class="ig-btn"><i class="bi bi-instagram"></i> Follow</a>
               </div>
             </div>
           </div>
@@ -1115,14 +1554,13 @@
             <div class="ig-card">
               <div class="ig-card-header">
                 <div class="ig-avatar"><img src="img/dea3.jpeg" alt="Dea" /></div>
-                <div>
+                <div class="ig-meta">
                   <div class="ig-name">Dea</div>
                   <div class="ig-handle">@deaftikaa</div>
                 </div>
-                <i class="bi bi-instagram ms-auto fs-4" style="color: white; opacity: 0.85"></i>
               </div>
               <div class="ig-card-body">
-                <a href="https://www.instagram.com/deaftikaa/" target="_blank" class="ig-btn"><i class="bi bi-instagram"></i> Follow</a>
+                <a href="https://www.instagram.com/deaftikaa/" target="_blank" rel="noopener noreferrer" class="ig-btn"><i class="bi bi-instagram"></i> Follow</a>
               </div>
             </div>
           </div>
@@ -1130,15 +1568,14 @@
           <div class="col-12 col-sm-6 col-md-4 col-lg-3">
             <div class="ig-card">
               <div class="ig-card-header">
-                <div class="ig-avatar"><img src="img/lidia.jpeg" alt="lidia" /></div>
-                <div>
+                <div class="ig-avatar"><img src="img/lidia.jpeg" alt="Lidia" /></div>
+                <div class="ig-meta">
                   <div class="ig-name">Lidia</div>
                   <div class="ig-handle">@lidia_vntn</div>
                 </div>
-                <i class="bi bi-instagram ms-auto fs-4" style="color: white; opacity: 0.85"></i>
               </div>
               <div class="ig-card-body">
-                <a href="https://www.instagram.com/lidia_vntn/" target="_blank" class="ig-btn"><i class="bi bi-instagram"></i> Follow</a>
+                <a href="https://www.instagram.com/lidia_vntn/" target="_blank" rel="noopener noreferrer" class="ig-btn"><i class="bi bi-instagram"></i> Follow</a>
               </div>
             </div>
           </div>
@@ -1146,15 +1583,14 @@
           <div class="col-12 col-sm-6 col-md-4 col-lg-3">
             <div class="ig-card">
               <div class="ig-card-header">
-                <div class="ig-avatar"><img src="img/dinda.jpeg" alt="dinda" /></div>
-                <div>
+                <div class="ig-avatar"><img src="img/dinda.jpeg" alt="Dinda" /></div>
+                <div class="ig-meta">
                   <div class="ig-name">Dinda</div>
                   <div class="ig-handle">@adindoremifasol</div>
                 </div>
-                <i class="bi bi-instagram ms-auto fs-4" style="color: white; opacity: 0.85"></i>
               </div>
               <div class="ig-card-body">
-                <a href="https://www.instagram.com/adindoremifasol/" target="_blank" class="ig-btn"><i class="bi bi-instagram"></i> Follow</a>
+                <a href="https://www.instagram.com/adindoremifasol/" target="_blank" rel="noopener noreferrer" class="ig-btn"><i class="bi bi-instagram"></i> Follow</a>
               </div>
             </div>
           </div>
@@ -1162,15 +1598,14 @@
           <div class="col-12 col-sm-6 col-md-4 col-lg-3">
             <div class="ig-card">
               <div class="ig-card-header">
-                <div class="ig-avatar"><img src="img/ulfa.jpeg" alt="ulfa" /></div>
-                <div>
+                <div class="ig-avatar"><img src="img/ulfa.jpeg" alt="Ulfa" /></div>
+                <div class="ig-meta">
                   <div class="ig-name">Ulfa</div>
                   <div class="ig-handle">@ulfanurwaridaa_</div>
                 </div>
-                <i class="bi bi-instagram ms-auto fs-4" style="color: white; opacity: 0.85"></i>
               </div>
               <div class="ig-card-body">
-                <a href="https://www.instagram.com/ulfanurwaridaa_/" target="_blank" class="ig-btn"><i class="bi bi-instagram"></i> Follow</a>
+                <a href="https://www.instagram.com/ulfanurwaridaa_/" target="_blank" rel="noopener noreferrer" class="ig-btn"><i class="bi bi-instagram"></i> Follow</a>
               </div>
             </div>
           </div>
@@ -1179,14 +1614,13 @@
             <div class="ig-card">
               <div class="ig-card-header">
                 <div class="ig-avatar"><img src="img/alin.jpeg" alt="Alin" /></div>
-                <div>
+                <div class="ig-meta">
                   <div class="ig-name">Alin</div>
                   <div class="ig-handle">@alinaa168110</div>
                 </div>
-                <i class="bi bi-instagram ms-auto fs-4" style="color: white; opacity: 0.85"></i>
               </div>
               <div class="ig-card-body">
-                <a href="https://www.instagram.com/alinaa168110/" target="_blank" class="ig-btn"><i class="bi bi-instagram"></i> Follow</a>
+                <a href="https://www.instagram.com/alinaa168110/" target="_blank" rel="noopener noreferrer" class="ig-btn"><i class="bi bi-instagram"></i> Follow</a>
               </div>
             </div>
           </div>
@@ -1194,15 +1628,14 @@
           <div class="col-12 col-sm-6 col-md-4 col-lg-3">
             <div class="ig-card">
               <div class="ig-card-header">
-                <div class="ig-avatar"><img src="img/akmal.jpg" alt="akmal" /></div>
-                <div>
+                <div class="ig-avatar"><img src="img/akmal.jpg" alt="Akmal" /></div>
+                <div class="ig-meta">
                   <div class="ig-name">Akmal</div>
                   <div class="ig-handle">@akmall.0506</div>
                 </div>
-                <i class="bi bi-instagram ms-auto fs-4" style="color: white; opacity: 0.85"></i>
               </div>
               <div class="ig-card-body">
-                <a href="https://www.instagram.com/akmall.0506/" target="_blank" class="ig-btn"><i class="bi bi-instagram"></i> Follow</a>
+                <a href="https://www.instagram.com/akmall.0506/" target="_blank" rel="noopener noreferrer" class="ig-btn"><i class="bi bi-instagram"></i> Follow</a>
               </div>
             </div>
           </div>
@@ -1210,15 +1643,14 @@
           <div class="col-12 col-sm-6 col-md-4 col-lg-3">
             <div class="ig-card">
               <div class="ig-card-header">
-                <div class="ig-avatar"><img src="img/desfry.jpeg" alt="desfry" /></div>
-                <div>
+                <div class="ig-avatar"><img src="img/desfry.jpeg" alt="Desfry" /></div>
+                <div class="ig-meta">
                   <div class="ig-name">Desfry</div>
                   <div class="ig-handle">@defwnsyh</div>
                 </div>
-                <i class="bi bi-instagram ms-auto fs-4" style="color: white; opacity: 0.85"></i>
               </div>
               <div class="ig-card-body">
-                <a href="https://www.instagram.com/defwnsyh/" target="_blank" class="ig-btn"><i class="bi bi-instagram"></i> Follow</a>
+                <a href="https://www.instagram.com/defwnsyh/" target="_blank" rel="noopener noreferrer" class="ig-btn"><i class="bi bi-instagram"></i> Follow</a>
               </div>
             </div>
           </div>
@@ -1227,14 +1659,13 @@
             <div class="ig-card">
               <div class="ig-card-header">
                 <div class="ig-avatar"><img src="img/fahmy.jpeg" alt="Fahmy" /></div>
-                <div>
+                <div class="ig-meta">
                   <div class="ig-name">Fahmy</div>
                   <div class="ig-handle">@abatirahman</div>
                 </div>
-                <i class="bi bi-instagram ms-auto fs-4" style="color: white; opacity: 0.85"></i>
               </div>
               <div class="ig-card-body">
-                <a href="https://www.instagram.com/abatirahman/" target="_blank" class="ig-btn"><i class="bi bi-instagram"></i> Follow</a>
+                <a href="https://www.instagram.com/abatirahman/" target="_blank" rel="noopener noreferrer" class="ig-btn"><i class="bi bi-instagram"></i> Follow</a>
               </div>
             </div>
           </div>
@@ -1243,14 +1674,13 @@
             <div class="ig-card">
               <div class="ig-card-header">
                 <div class="ig-avatar"><img src="img/yoopi.jpeg" alt="Yopi" /></div>
-                <div>
+                <div class="ig-meta">
                   <div class="ig-name">Yopi</div>
                   <div class="ig-handle">@mhmmad_yopy</div>
                 </div>
-                <i class="bi bi-instagram ms-auto fs-4" style="color: white; opacity: 0.85"></i>
               </div>
               <div class="ig-card-body">
-                <a href="https://www.instagram.com/mhmmad_yopy/" target="_blank" class="ig-btn"><i class="bi bi-instagram"></i> Follow</a>
+                <a href="https://www.instagram.com/mhmmad_yopy/" target="_blank" rel="noopener noreferrer" class="ig-btn"><i class="bi bi-instagram"></i> Follow</a>
               </div>
             </div>
           </div>
@@ -1258,15 +1688,14 @@
           <div class="col-12 col-sm-6 col-md-4 col-lg-3">
             <div class="ig-card">
               <div class="ig-card-header">
-                <div class="ig-avatar"><img src="img/naila.jpeg" alt="naila" /></div>
-                <div>
+                <div class="ig-avatar"><img src="img/naila.jpeg" alt="Naila" /></div>
+                <div class="ig-meta">
                   <div class="ig-name">Naila</div>
                   <div class="ig-handle">@phoneworks2ways_yk</div>
                 </div>
-                <i class="bi bi-instagram ms-auto fs-4" style="color: white; opacity: 0.85"></i>
               </div>
               <div class="ig-card-body">
-                <a href="https://www.instagram.com/phoneworks2ways_yk/" target="_blank" class="ig-btn"><i class="bi bi-instagram"></i> Follow</a>
+                <a href="https://www.instagram.com/phoneworks2ways_yk/" target="_blank" rel="noopener noreferrer" class="ig-btn"><i class="bi bi-instagram"></i> Follow</a>
               </div>
             </div>
           </div>
@@ -1280,11 +1709,12 @@
     </footer>
 
     <!-- LIGHTBOX -->
-    <div class="lightbox" id="lightbox">
-      <button class="lb-close" id="lbClose"><i class="bi bi-x-lg"></i></button>
-      <button class="lb-nav lb-prev" id="lbPrev"><i class="bi bi-chevron-left"></i></button>
-      <img id="lbImg" src="" alt="" />
-      <button class="lb-nav lb-next" id="lbNext"><i class="bi bi-chevron-right"></i></button>
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau foto galeri">
+      <div class="lb-counter" id="lbCounter"></div>
+      <button class="lb-close" id="lbClose" type="button" aria-label="Tutup pratinjau"><i class="bi bi-x-lg"></i></button>
+      <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Foto sebelumnya"><i class="bi bi-chevron-left"></i></button>
+      <img id="lbImg" src="" alt="Pratinjau foto galeri" />
+      <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Foto berikutnya"><i class="bi bi-chevron-right"></i></button>
     </div>
 
     <!-- TOAST -->
@@ -1300,6 +1730,7 @@
       const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN0aHl5ZnRmeXlsemZranZpemRjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzczOTI2ODYsImV4cCI6MjA5Mjk2ODY4Nn0.QMsdxYnPE8vQAuB7y8M9qZ1rtvsJ0iy0rjxIIEVDDcw";
       const BUCKET = "galeri";
       const TABLE = "photos";
+      const ADMIN_EMAIL = "admin@sangkottt.app";
 
       // ── Setup check ──────────────────────────────────
       const ready = !SUPABASE_URL.includes("ISI_") && !SUPABASE_KEY.includes("ISI_");
@@ -1310,6 +1741,7 @@
       let files = [];
       let photos = [];
       let lbIdx = 0;
+      let isAuthenticated = false;
 
       // ── Toast ─────────────────────────────────────────
       function toast(msg, type = "info") {
@@ -1321,14 +1753,152 @@
         setTimeout(() => d.remove(), 3500);
       }
 
-      // ── File input ────────────────────────────────────
+      // ── File input & Auth DOM ─────────────────────────
       const fileInput = document.getElementById("fileInput");
       const uploadBtn = document.getElementById("uploadBtn");
       const prevWrap = document.getElementById("uploadPreview");
       const uploadZone = document.getElementById("uploadZone");
       const dropArea = document.getElementById("dropArea");
 
+      const galeriSection = document.getElementById("galeri");
+      const uploadCard = document.getElementById("uploadCard");
+      const authBadge = document.getElementById("authBadge");
+      const authHelper = document.getElementById("authHelper");
+      const authForm = document.getElementById("authForm");
+      const adminPasswordInput = document.getElementById("adminPassword");
+      const unlockBtn = document.getElementById("unlockBtn");
+      const lockBtn = document.getElementById("lockBtn");
+      const authError = document.getElementById("authError");
+
+      function setAuthError(msg) {
+        if (!msg) {
+          authError.innerHTML = "";
+          authError.classList.remove("visible");
+          return;
+        }
+        authError.innerHTML = `<i class="bi bi-exclamation-circle-fill"></i> <span></span>`;
+        authError.querySelector("span").textContent = msg;
+        authError.classList.add("visible");
+      }
+
+      function clearSelectedFiles() {
+        files = [];
+        prevWrap.innerHTML = "";
+        fileInput.value = "";
+        uploadBtn.disabled = true;
+        uploadZone.classList.remove("dragover");
+      }
+
+      function applyAuthState(authed) {
+        isAuthenticated = Boolean(authed);
+        galeriSection.classList.toggle("is-locked", !isAuthenticated);
+        uploadCard.classList.toggle("is-locked", !isAuthenticated);
+        uploadZone.inert = !isAuthenticated;
+
+        if (isAuthenticated) {
+          authBadge.className = "auth-badge unlocked";
+          authBadge.innerHTML = '<i class="bi bi-unlock-fill"></i> Mode Pengelola (Terbuka)';
+          authHelper.textContent = "Akses terbuka — kamu dapat mengunggah foto baru atau menghapus foto di galeri.";
+          authForm.style.display = "none";
+          lockBtn.style.display = "inline-flex";
+          setAuthError("");
+        } else {
+          authBadge.className = "auth-badge locked";
+          authBadge.innerHTML = '<i class="bi bi-lock-fill"></i> Mode Pengunjung (Terkunci)';
+          authHelper.textContent = "Pengunjung bebas melihat & mengunduh foto. Masukkan sandi untuk mengunggah atau menghapus foto.";
+          authForm.style.display = "flex";
+          lockBtn.style.display = "none";
+          clearSelectedFiles();
+        }
+      }
+
+      adminPasswordInput.addEventListener("input", () => {
+        if (authError.classList.contains("visible")) setAuthError("");
+      });
+
+      authForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        setAuthError("");
+
+        if (!ready || !sb) {
+          setAuthError("Konfigurasi Supabase belum tersedia.");
+          return;
+        }
+
+        const password = adminPasswordInput.value;
+        if (!password || !password.trim()) {
+          setAuthError("Masukkan sandi terlebih dahulu.");
+          adminPasswordInput.focus();
+          return;
+        }
+
+        unlockBtn.disabled = true;
+        unlockBtn.innerHTML = '<span class="spinner"></span> Membuka...';
+
+        try {
+          const { error } = await sb.auth.signInWithPassword({
+            email: ADMIN_EMAIL,
+            password,
+          });
+
+          if (error) {
+            const raw = (error.message || "").toLowerCase();
+            if (raw.includes("invalid login credentials") || raw.includes("invalid_credentials")) {
+              setAuthError("Sandi yang dimasukkan salah. Silakan coba lagi.");
+            } else if (raw.includes("rate limit") || raw.includes("too many")) {
+              setAuthError("Terlalu banyak percobaan. Coba lagi beberapa saat.");
+            } else {
+              setAuthError("Gagal membuka akses. Periksa sandi atau koneksi internet.");
+            }
+            adminPasswordInput.select();
+            return;
+          }
+
+          adminPasswordInput.value = "";
+          setAuthError("");
+          applyAuthState(true);
+          toast("Akses pengelola berhasil dibuka.", "success");
+        } catch (err) {
+          console.error(err);
+          setAuthError("Terjadi kendala jaringan. Silakan coba lagi.");
+        } finally {
+          unlockBtn.disabled = false;
+          unlockBtn.innerHTML = '<i class="bi bi-key-fill"></i> Buka Akses';
+        }
+      });
+
+      lockBtn.addEventListener("click", async () => {
+        lockBtn.disabled = true;
+        try {
+          if (sb) await sb.auth.signOut();
+          applyAuthState(false);
+          toast("Galeri dikunci kembali.", "info");
+        } catch (err) {
+          console.error(err);
+          toast("Gagal mengunci sesi.", "error");
+        } finally {
+          lockBtn.disabled = false;
+        }
+      });
+
+      async function initAuth() {
+        applyAuthState(false);
+        if (!ready || !sb) return;
+        try {
+          const {
+            data: { session },
+          } = await sb.auth.getSession();
+          applyAuthState(Boolean(session));
+        } catch (err) {
+          console.error(err);
+        }
+        sb.auth.onAuthStateChange((_event, session) => {
+          applyAuthState(Boolean(session));
+        });
+      }
+
       function updatePreview(list) {
+        if (!isAuthenticated) return;
         files = list;
         prevWrap.innerHTML = "";
         files.forEach((f) => {
@@ -1340,18 +1910,23 @@
       }
 
       // Klik area drop → buka file picker
-      dropArea.addEventListener("click", () => fileInput.click());
+      dropArea.addEventListener("click", () => {
+        if (!isAuthenticated) return;
+        fileInput.click();
+      });
 
       // File picker berubah → update preview
       fileInput.addEventListener("change", () => updatePreview(Array.from(fileInput.files)));
 
       // Drag & drop ke upload zone
       uploadZone.addEventListener("dragover", (e) => {
+        if (!isAuthenticated) return;
         e.preventDefault();
         uploadZone.classList.add("dragover");
       });
       uploadZone.addEventListener("dragleave", () => uploadZone.classList.remove("dragover"));
       uploadZone.addEventListener("drop", (e) => {
+        if (!isAuthenticated) return;
         e.preventDefault();
         uploadZone.classList.remove("dragover");
         updatePreview(Array.from(e.dataTransfer.files).filter((f) => f.type.startsWith("image/")));
@@ -1362,6 +1937,10 @@
         e.stopPropagation(); // pastikan tidak bubble ke zone
         if (!ready) {
           toast("Isi SUPABASE_URL & SUPABASE_KEY dulu!", "error");
+          return;
+        }
+        if (!isAuthenticated) {
+          toast("Buka akses terlebih dahulu untuk mengunggah foto.", "error");
           return;
         }
         if (!files.length) return;
@@ -1422,12 +2001,12 @@
           grid.innerHTML = photos
             .map(
               (p, i) => `
-            <div class="gallery-item">
-              <img src="${p.url}" alt="foto ${i + 1}" loading="lazy" />
+            <div class="gallery-item" data-index="${i}" tabindex="0" role="button" aria-label="Lihat foto ${i + 1}">
+              <img src="${p.url}" alt="Foto galeri ${i + 1}" loading="lazy" />
               <div class="gallery-item-overlay">
-                <button class="gallery-action-btn" onclick="openLb(${i})" title="Lihat"><i class="bi bi-arrows-fullscreen"></i></button>
-                <button class="gallery-action-btn" onclick="downloadPhoto('${p.url}','${p.path}')" title="Download"><i class="bi bi-download"></i></button>
-                <button class="gallery-action-btn del" onclick="delPhoto('${p.id}','${p.path}')" title="Hapus"><i class="bi bi-trash3"></i></button>
+                <button class="gallery-action-btn" type="button" data-action="view" data-index="${i}" title="Lihat foto" aria-label="Lihat foto"><i class="bi bi-arrows-fullscreen"></i></button>
+                <button class="gallery-action-btn" type="button" data-action="download" data-index="${i}" title="Unduh foto" aria-label="Unduh foto"><i class="bi bi-download"></i></button>
+                <button class="gallery-action-btn del" type="button" data-action="delete" data-index="${i}" title="Hapus foto" aria-label="Hapus foto"><i class="bi bi-trash3"></i></button>
               </div>
             </div>
           `,
@@ -1439,15 +2018,48 @@
         }
       }
 
+      document.getElementById("galleryGrid").addEventListener("click", (e) => {
+        const actionBtn = e.target.closest("[data-action]");
+        if (actionBtn) {
+          e.stopPropagation();
+          const idx = Number(actionBtn.dataset.index);
+          const photo = photos[idx];
+          if (!photo) return;
+          const action = actionBtn.dataset.action;
+          if (action === "view") openLb(idx);
+          else if (action === "download") downloadPhoto(photo.url, photo.path);
+          else if (action === "delete") delPhoto(photo.id, photo.path);
+          return;
+        }
+        const card = e.target.closest(".gallery-item");
+        if (card && card.dataset.index !== undefined) {
+          openLb(Number(card.dataset.index));
+        }
+      });
+
+      document.getElementById("galleryGrid").addEventListener("keydown", (e) => {
+        if (e.target.classList.contains("gallery-item") && (e.key === "Enter" || e.key === " ")) {
+          e.preventDefault();
+          openLb(Number(e.target.dataset.index));
+        }
+      });
+
       // ── Delete ────────────────────────────────────────
       async function delPhoto(id, path) {
-        if (!confirm("Hapus foto ini?")) return;
+        if (!isAuthenticated) {
+          toast("Buka akses terlebih dahulu untuk menghapus foto.", "error");
+          return;
+        }
+        if (!confirm("Hapus foto ini dari galeri?")) return;
         try {
-          await sb.storage.from(BUCKET).remove([path]);
-          await sb.from(TABLE).delete().eq("id", id);
-          toast("Foto dihapus.", "success");
+          const { error: storageErr } = await sb.storage.from(BUCKET).remove([path]);
+          if (storageErr) throw storageErr;
+          const { error: dbErr } = await sb.from(TABLE).delete().eq("id", id);
+          if (dbErr) throw dbErr;
+          toast("Foto berhasil dihapus.", "success");
           loadGallery();
-        } catch {
+        } catch (err) {
+          console.error(err);
           toast("Gagal menghapus foto.", "error");
         }
       }
@@ -1471,28 +2083,77 @@
       }
 
       // ── Lightbox ──────────────────────────────────────
-      function openLb(i) {
-        lbIdx = i;
-        document.getElementById("lbImg").src = photos[i].url;
-        document.getElementById("lightbox").classList.add("active");
+      const lightboxEl = document.getElementById("lightbox");
+      const lbImgEl = document.getElementById("lbImg");
+      const lbCounterEl = document.getElementById("lbCounter");
+      const lbPrevEl = document.getElementById("lbPrev");
+      const lbNextEl = document.getElementById("lbNext");
+
+      function closeLb() {
+        lightboxEl.classList.remove("active");
+        document.body.style.overflow = "";
       }
-      document.getElementById("lbClose").onclick = () => document.getElementById("lightbox").classList.remove("active");
-      document.getElementById("lbPrev").onclick = () => openLb((lbIdx - 1 + photos.length) % photos.length);
-      document.getElementById("lbNext").onclick = () => openLb((lbIdx + 1) % photos.length);
-      document.getElementById("lightbox").addEventListener("click", (e) => {
-        if (e.target === e.currentTarget) e.currentTarget.classList.remove("active");
+
+      function openLb(i) {
+        if (!photos.length || !photos[i]) return;
+        lbIdx = i;
+        lbImgEl.src = photos[i].url;
+        lbImgEl.alt = `Foto galeri ${i + 1} dari ${photos.length}`;
+        lbCounterEl.textContent = `${i + 1} / ${photos.length}`;
+        const showNav = photos.length > 1;
+        lbPrevEl.style.display = showNav ? "flex" : "none";
+        lbNextEl.style.display = showNav ? "flex" : "none";
+        lightboxEl.classList.add("active");
+        document.body.style.overflow = "hidden";
+      }
+
+      document.getElementById("lbClose").onclick = closeLb;
+      lbPrevEl.onclick = (e) => {
+        e.stopPropagation();
+        if (photos.length > 1) openLb((lbIdx - 1 + photos.length) % photos.length);
+      };
+      lbNextEl.onclick = (e) => {
+        e.stopPropagation();
+        if (photos.length > 1) openLb((lbIdx + 1) % photos.length);
+      };
+      lightboxEl.addEventListener("click", (e) => {
+        if (e.target === e.currentTarget) closeLb();
       });
       document.addEventListener("keydown", (e) => {
-        const lb = document.getElementById("lightbox");
-        if (!lb.classList.contains("active")) return;
-        if (e.key === "Escape") lb.classList.remove("active");
-        if (e.key === "ArrowLeft") openLb((lbIdx - 1 + photos.length) % photos.length);
-        if (e.key === "ArrowRight") openLb((lbIdx + 1) % photos.length);
+        if (!lightboxEl.classList.contains("active")) return;
+        if (e.key === "Escape") closeLb();
+        if (e.key === "ArrowLeft" && photos.length > 1) openLb((lbIdx - 1 + photos.length) % photos.length);
+        if (e.key === "ArrowRight" && photos.length > 1) openLb((lbIdx + 1) % photos.length);
       });
 
+      // ── Navbar Scroll & Mobile Collapse State ─────────
+      const mainNavbar = document.querySelector(".navbar");
+      const navbarCollapse = document.getElementById("navbarNav");
+
+      function syncNavbarScroll() {
+        if (!mainNavbar) return;
+        mainNavbar.classList.toggle("scrolled", window.scrollY > 48);
+      }
+      window.addEventListener("scroll", syncNavbarScroll, { passive: true });
+      syncNavbarScroll();
+
+      if (navbarCollapse && mainNavbar) {
+        navbarCollapse.addEventListener("show.bs.collapse", () => mainNavbar.classList.add("menu-open"));
+        navbarCollapse.addEventListener("hidden.bs.collapse", () => mainNavbar.classList.remove("menu-open"));
+        navbarCollapse.querySelectorAll(".nav-link").forEach((link) => {
+          link.addEventListener("click", () => {
+            if (navbarCollapse.classList.contains("show")) {
+              const bsCollapse = window.bootstrap?.Collapse.getInstance(navbarCollapse);
+              if (bsCollapse) bsCollapse.hide();
+            }
+          });
+        });
+      }
+
+      initAuth();
       loadGallery();
     </script>
-    //music
+    <!-- MUSIC PLAYER -->
     <script>
       // ── MUSIC PLAYER ──────────────────────────────────────
       const tracks = [];
