@@ -129,7 +129,14 @@
     img.decoding = "async";
     img.loading = "lazy";
     img.alt = altFor(p, i);
-    img.addEventListener("load", () => img.classList.add("is-loaded"), { once: true });
+    img.addEventListener(
+      "load",
+      () => {
+        if (img.naturalWidth > img.naturalHeight * 1.05) b.classList.add("is-wide");
+        img.classList.add("is-loaded");
+      },
+      { once: true },
+    );
     img.addEventListener("error", () => img.classList.add("is-loaded"), { once: true });
     img.src = p.url;
     b.setAttribute("aria-label", "Buka foto: " + img.alt);

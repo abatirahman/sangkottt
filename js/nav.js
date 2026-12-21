@@ -5,10 +5,12 @@
   const { $, $$ } = SK;
 
   const dock = $("#dock");
+  const topnav = $(".topnav");
+  const cover = $("#cover");
   const navLinks = $$("[data-nav]");
   const sections = ["galeri", "cerita", "kita"].map((id) => document.getElementById(id));
 
-  /* ---------- scrollspy ---------- */
+  /* ---------- scrollspy & topnav solid ---------- */
   function setActive(id) {
     navLinks.forEach((a) => {
       if (id && a.dataset.nav === id) a.setAttribute("aria-current", "true");
@@ -16,7 +18,13 @@
     });
   }
 
+  function updateTopnav() {
+    if (!topnav || !cover) return;
+    topnav.classList.toggle("is-solid", cover.getBoundingClientRect().bottom <= topnav.offsetHeight);
+  }
+
   function updateSpy() {
+    updateTopnav();
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     if (maxScroll > 0 && window.scrollY >= maxScroll - 24) {
       setActive("kita");
