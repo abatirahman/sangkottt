@@ -72,11 +72,8 @@
       <!-- 2. GALERI -->
       <section class="section" id="galeri" aria-labelledby="galeriTitle">
         <div class="wrap">
-          <div class="sec-head">
-            <div>
-              <h2 id="galeriTitle">Galeri</h2>
-              <p>Momen-momen kecil kita. Tap foto buat lihat lebih besar.</p>
-            </div>
+          <div class="sec-head gal-head">
+            <h2 id="galeriTitle">Galeri</h2>
             <div class="gal-tools">
               <button class="btn btn--accent" id="openUpload" type="button">
                 <svg class="i" aria-hidden="true"><use href="#i-plus" /></svg>
@@ -87,6 +84,7 @@
                 Kunci
               </button>
             </div>
+            <p class="gal-sub">Momen-momen kecil kita. Tap foto buat lihat lebih besar.</p>
           </div>
 
           <div class="g-grid" id="gGrid"></div>
@@ -149,7 +147,7 @@
         </button>
         <div class="dock-title" aria-live="off">
           <strong id="trackTitle">Putar lagu kita</strong>
-          <span id="trackArtist">tap tombol play</span>
+          <span id="trackArtist"></span>
         </div>
         <button class="dock-btn" id="nextBtn" type="button" aria-label="Lagu berikutnya">
           <svg class="i" aria-hidden="true"><use href="#i-next" /></svg>
